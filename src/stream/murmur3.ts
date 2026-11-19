@@ -1,3 +1,4 @@
+import { MH3_C1, MH3_C2, MH3_FINAL1, MH3_FINAL2, MH3_FINAL3 } from "../constants.js";
 import { getBytes } from "../util/get-bytes.js";
 
 /**
@@ -8,12 +9,6 @@ import { getBytes } from "../util/get-bytes.js";
  * @returns {number} The computed 32-bit unsigned hash.
  */
 export function murmur3Hash(data: unknown, seed: number = 0): number {
-  const MH3_C1 = 0xcc9e2d51;
-  const MH3_C2 = 0x1b873593;
-  const MH3_FINAL1 = 0x85ebca6b;
-  const MH3_FINAL2 = 0xc2b2ae35;
-  const MH3_FINAL3 = 0xe6546b64;
-
   const bytes = getBytes(data);
   let h1 = seed;
   const chunks = Math.floor(bytes.length / 4);

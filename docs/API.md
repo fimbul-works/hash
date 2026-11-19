@@ -291,7 +291,7 @@ The computed 32-bit unsigned hash.
 function crc64(data): bigint;
 ```
 
-Defined in: [stream/crc64.ts:34](https://github.com/fimbul-works/hash/blob/main/src/stream/crc64.ts#L34)
+Defined in: [stream/crc64.ts:35](https://github.com/fimbul-works/hash/blob/main/src/stream/crc64.ts#L35)
 
 Compute the CRC-64 hash of the input data adhering to the canonical ECMA-182 standard.
 
@@ -488,7 +488,7 @@ The computed 32-bit unsigned hash.
 function fastMix64(a, b?): bigint;
 ```
 
-Defined in: [integer/fast-mix64.ts:12](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix64.ts#L12)
+Defined in: [integer/fast-mix64.ts:14](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix64.ts#L14)
 
 fastMix64 — High-speed symmetric 64-bit integer mixer.
 Scrambles one or two bigints into one using 64-bit multiply-xorshift.
@@ -545,7 +545,7 @@ The computed 32-bit unsigned hash.
 function fastUnmix(hash): number;
 ```
 
-Defined in: [integer/fast-mix.ts:22](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix.ts#L22)
+Defined in: [integer/fast-mix.ts:23](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix.ts#L23)
 
 fastUnmix — Reverses the fastMix 32-bit transformation.
 
@@ -569,7 +569,7 @@ The original unmixed 32-bit integer.
 function fastUnmix64(h): bigint;
 ```
 
-Defined in: [integer/fast-mix64.ts:26](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix64.ts#L26)
+Defined in: [integer/fast-mix64.ts:29](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix64.ts#L29)
 
 fastUnmix64 — Reverses the fastMix64 transformation.
 
@@ -636,13 +636,42 @@ The 64-bit BigInt bit pattern.
 
 ***
 
+### fnv1a()
+
+```ts
+function fnv1a(
+   a, 
+   b, 
+   c): number;
+```
+
+Defined in: integer/fnv1a.ts:9
+
+FNV-1a inspired hash.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | First 32-bit unsigned number. |
+| `b` | `number` | Second 32-bit unsigned number. |
+| `c` | `number` | Third 32-bit unsigned number. |
+
+#### Returns
+
+`number`
+
+The computed 32-bit unsigned hash.
+
+***
+
 ### fnv1a64Hash()
 
 ```ts
 function fnv1a64Hash(data, seed?): bigint;
 ```
 
-Defined in: [stream/fnv1a64.ts:13](https://github.com/fimbul-works/hash/blob/main/src/stream/fnv1a64.ts#L13)
+Defined in: [stream/fnv1a64.ts:14](https://github.com/fimbul-works/hash/blob/main/src/stream/fnv1a64.ts#L14)
 
 fnv1a64Hash — 64-bit variant of the Fowler–Noll–Vo hash.
 
@@ -826,6 +855,35 @@ A float in the range [0, 1].
 
 ***
 
+### jenkins()
+
+```ts
+function jenkins(
+   a, 
+   b, 
+   c): number;
+```
+
+Defined in: integer/jenkins.ts:9
+
+Jenkins inspired hash.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | First 32-bit unsigned number. |
+| `b` | `number` | Second 32-bit unsigned number. |
+| `c` | `number` | Third 32-bit unsigned number. |
+
+#### Returns
+
+`number`
+
+The computed 32-bit unsigned hash.
+
+***
+
 ### jenkinsHash()
 
 ```ts
@@ -964,13 +1022,42 @@ The computed 32-bit unsigned hash.
 
 ***
 
+### murmur3()
+
+```ts
+function murmur3(
+   a, 
+   b, 
+   c): number;
+```
+
+Defined in: integer/murmur3.ts:11
+
+Murmur3-inspired hash.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | First 32-bit unsigned number. |
+| `b` | `number` | Second 32-bit unsigned number. |
+| `c` | `number` | Third 32-bit unsigned number. |
+
+#### Returns
+
+`number`
+
+The computed 32-bit unsigned hash.
+
+***
+
 ### murmur3Hash()
 
 ```ts
 function murmur3Hash(data, seed?): number;
 ```
 
-Defined in: [stream/murmur3.ts:10](https://github.com/fimbul-works/hash/blob/main/src/stream/murmur3.ts#L10)
+Defined in: [stream/murmur3.ts:11](https://github.com/fimbul-works/hash/blob/main/src/stream/murmur3.ts#L11)
 
 MurmurHash3 32-bit — fast, well-distributed non-cryptographic hash.
 
@@ -995,7 +1082,7 @@ The computed 32-bit unsigned hash.
 function murmur3Hash128(data, seed?): bigint;
 ```
 
-Defined in: [stream/murmur3-128.ts:15](https://github.com/fimbul-works/hash/blob/main/src/stream/murmur3-128.ts#L15)
+Defined in: [stream/murmur3-128.ts:16](https://github.com/fimbul-works/hash/blob/main/src/stream/murmur3-128.ts#L16)
 
 murmur3Hash128 — 128-bit variant of MurmurHash3.
 
@@ -1014,6 +1101,35 @@ higher overhead than 32-bit integer arithmetic.
 `bigint`
 
 The computed 128-bit hash.
+
+***
+
+### pcg3()
+
+```ts
+function pcg3(
+   a, 
+   b, 
+   c): number;
+```
+
+Defined in: integer/pcg3.ts:11
+
+PCG-inspired hash.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | First 32-bit unsigned number. |
+| `b` | `number` | Second 32-bit unsigned number. |
+| `c` | `number` | Third 32-bit unsigned number. |
+
+#### Returns
+
+`number`
+
+The computed 32-bit unsigned hash.
 
 ***
 
@@ -1130,7 +1246,7 @@ function sipHash13(
    key2?): bigint;
 ```
 
-Defined in: [stream/sip-hash13.ts:12](https://github.com/fimbul-works/hash/blob/main/src/stream/sip-hash13.ts#L12)
+Defined in: [stream/sip-hash13.ts:13](https://github.com/fimbul-works/hash/blob/main/src/stream/sip-hash13.ts#L13)
 
 SipHash-1-3 — fast keyed hash.
 
@@ -1147,6 +1263,35 @@ SipHash-1-3 — fast keyed hash.
 `bigint`
 
 The computed 64-bit hash.
+
+***
+
+### spatialHash()
+
+```ts
+function spatialHash(
+   a, 
+   b, 
+   c): number;
+```
+
+Defined in: integer/spatial-hash.ts:11
+
+Spatial hash inspired by Squirrel3.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | First 32-bit unsigned number. |
+| `b` | `number` | Second 32-bit unsigned number. |
+| `c` | `number` | Third 32-bit unsigned number. |
+
+#### Returns
+
+`number`
+
+The computed 32-bit unsigned hash.
 
 ***
 
@@ -1183,7 +1328,7 @@ The computed 32-bit unsigned hash.
 function splitMix64(n): bigint;
 ```
 
-Defined in: [integer/splitmix64.ts:11](https://github.com/fimbul-works/hash/blob/main/src/integer/splitmix64.ts#L11)
+Defined in: [integer/splitmix64.ts:13](https://github.com/fimbul-works/hash/blob/main/src/integer/splitmix64.ts#L13)
 
 splitMix64 — A high-quality 64-bit integer mixer.
 Often used to initialize PRNGs or as a fast hash for 64-bit keys.
@@ -1211,7 +1356,7 @@ The computed 64-bit unsigned hash.
 function squirrel3(n, seed?): number;
 ```
 
-Defined in: [integer/squirrel3.ts:10](https://github.com/fimbul-works/hash/blob/main/src/integer/squirrel3.ts#L10)
+Defined in: [integer/squirrel3.ts:12](https://github.com/fimbul-works/hash/blob/main/src/integer/squirrel3.ts#L12)
 
 Squirrel3 — by Squirrel Eiserloh (GDC 2017).
 Fast, high-quality integer hash designed for procedural generation.
@@ -1320,6 +1465,35 @@ The paired unique integer.
 
 ***
 
+### tileHash()
+
+```ts
+function tileHash(
+   a, 
+   b, 
+   c): number;
+```
+
+Defined in: integer/tile-hash.ts:11
+
+Hashing function opimized for coordinate scrambling.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | First 32-bit unsigned number. |
+| `b` | `number` | Second 32-bit unsigned number. |
+| `c` | `number` | Third 32-bit unsigned number. |
+
+#### Returns
+
+`number`
+
+The computed 32-bit unsigned hash.
+
+***
+
 ### unmapSignedInt()
 
 ```ts
@@ -1353,7 +1527,7 @@ function verifyFastMix(
    b?): boolean;
 ```
 
-Defined in: [integer/fast-mix.ts:37](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix.ts#L37)
+Defined in: [integer/fast-mix.ts:39](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix.ts#L39)
 
 Verifies that a mixed hash was produced from the given data and parent.
 
@@ -1382,7 +1556,7 @@ function verifyFastMix64(
    parent?): boolean;
 ```
 
-Defined in: [integer/fast-mix64.ts:42](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix64.ts#L42)
+Defined in: [integer/fast-mix64.ts:47](https://github.com/fimbul-works/hash/blob/main/src/integer/fast-mix64.ts#L47)
 
 Verifies that a 64-bit mixed hash was produced from the given data and parent.
 
@@ -1428,13 +1602,42 @@ The computed 32-bit unsigned hash.
 
 ***
 
+### wangHash3()
+
+```ts
+function wangHash3(
+   a, 
+   b, 
+   c): number;
+```
+
+Defined in: integer/wang-hash3.ts:9
+
+Wang hash inspired implementation.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | First 32-bit unsigned number. |
+| `b` | `number` | Second 32-bit unsigned number. |
+| `c` | `number` | Third 32-bit unsigned number. |
+
+#### Returns
+
+`number`
+
+The computed 32-bit unsigned hash.
+
+***
+
 ### wangHash64()
 
 ```ts
 function wangHash64(n): bigint;
 ```
 
-Defined in: [integer/wang-hash64.ts:11](https://github.com/fimbul-works/hash/blob/main/src/integer/wang-hash64.ts#L11)
+Defined in: [integer/wang-hash64.ts:13](https://github.com/fimbul-works/hash/blob/main/src/integer/wang-hash64.ts#L13)
 
 wangHash64 — A 64-bit integer mixer that provides high avalanche.
 This is based on Thomas Wang's 64-bit mix function.
@@ -1462,7 +1665,7 @@ The mixed 64-bit integer.
 function wyHash(data, seed?): bigint;
 ```
 
-Defined in: [stream/wyhash.ts:13](https://github.com/fimbul-works/hash/blob/main/src/stream/wyhash.ts#L13)
+Defined in: [stream/wyhash.ts:14](https://github.com/fimbul-works/hash/blob/main/src/stream/wyhash.ts#L14)
 
 WyHash — extremely fast, high-quality 64-bit hash (v3).
 
@@ -1490,7 +1693,7 @@ The computed 64-bit unsigned hash.
 function xxHash(data, seed?): number;
 ```
 
-Defined in: [stream/xx-hash.ts:10](https://github.com/fimbul-works/hash/blob/main/src/stream/xx-hash.ts#L10)
+Defined in: [stream/xx-hash.ts:11](https://github.com/fimbul-works/hash/blob/main/src/stream/xx-hash.ts#L11)
 
 xxHash — extremely fast non-cryptographic hash.
 
@@ -1509,13 +1712,42 @@ The computed 32-bit unsigned hash.
 
 ***
 
+### xxHash3()
+
+```ts
+function xxHash3(
+   a, 
+   b, 
+   c): number;
+```
+
+Defined in: integer/xx-hash3.ts:11
+
+xxHash inspired implementation.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `a` | `number` | First 32-bit unsigned number. |
+| `b` | `number` | Second 32-bit unsigned number. |
+| `c` | `number` | Third 32-bit unsigned number. |
+
+#### Returns
+
+`number`
+
+The computed 32-bit unsigned hash.
+
+***
+
 ### xxHash64()
 
 ```ts
 function xxHash64(data, seed?): bigint;
 ```
 
-Defined in: [stream/xx-hash64.ts:13](https://github.com/fimbul-works/hash/blob/main/src/stream/xx-hash64.ts#L13)
+Defined in: [stream/xx-hash64.ts:14](https://github.com/fimbul-works/hash/blob/main/src/stream/xx-hash64.ts#L14)
 
 xxHash64 — 64-bit variant of xxHash.
 

@@ -1,3 +1,4 @@
+import { XXH32_P1, XXH32_P2, XXH32_P3, XXH32_P4, XXH32_P5 } from "../constants.js";
 import { getBytes } from "../util/get-bytes.js";
 
 /**
@@ -8,12 +9,6 @@ import { getBytes } from "../util/get-bytes.js";
  * @returns {number} The computed 32-bit unsigned hash.
  */
 export const xxHash = (data: unknown, seed: number = 0): number => {
-  const XXH32_P1 = 0x9e3779b1;
-  const XXH32_P2 = 0x85ebca77;
-  const XXH32_P3 = 0xc2b2ae3d;
-  const XXH32_P4 = 0x27d4eb2f;
-  const XXH32_P5 = 0x165667b1;
-
   const bytes = getBytes(data);
   const len = bytes.length;
 

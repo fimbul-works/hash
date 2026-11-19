@@ -1,4 +1,5 @@
 /** biome-ignore-all lint/suspicious/noFallthroughSwitchClause: fallthrough used in hashing */
+import { MASK_64 } from "../constants.js";
 import { getBytes } from "../util/get-bytes.js";
 
 /**
@@ -14,7 +15,6 @@ export const sipHash13 = (data: unknown, key1: number = 0, key2: number = 0): bi
   const SIP_V1 = 0x646f72616e646f6dn;
   const SIP_V2 = 0x6c7967656e657261n;
   const SIP_V3 = 0x7465646279746573n;
-  const MASK64 = 0xffffffffffffffffn;
 
   const bytes = getBytes(data);
   const len = bytes.length;
@@ -27,20 +27,20 @@ export const sipHash13 = (data: unknown, key1: number = 0, key2: number = 0): bi
   let v3 = SIP_V3 ^ k1;
   let i = 0;
 
-  const rotl64 = (x: bigint, n: bigint): bigint => ((x << n) | (x >> (64n - n))) & MASK64;
+  const rotl64 = (x: bigint, n: bigint): bigint => ((x << n) | (x >> (64n - n))) & MASK_64;
 
   const sipRound = (v0: bigint, v1: bigint, v2: bigint, v3: bigint): [bigint, bigint, bigint, bigint] => {
-    v0 = (v0 + v1) & MASK64;
+    v0 = (v0 + v1) & MASK_64;
     v1 = rotl64(v1, 13n);
     v1 ^= v0;
     v0 = rotl64(v0, 32n);
-    v2 = (v2 + v3) & MASK64;
+    v2 = (v2 + v3) & MASK_64;
     v3 = rotl64(v3, 16n);
     v3 ^= v2;
-    v0 = (v0 + v3) & MASK64;
+    v0 = (v0 + v3) & MASK_64;
     v3 = rotl64(v3, 21n);
     v3 ^= v0;
-    v2 = (v2 + v1) & MASK64;
+    v2 = (v2 + v1) & MASK_64;
     v1 = rotl64(v1, 17n);
     v1 ^= v2;
     v2 = rotl64(v2, 32n);

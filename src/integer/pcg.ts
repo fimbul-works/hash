@@ -6,6 +6,6 @@
  */
 export const pcgMix = (n: number): number => {
   n = n >>> 0;
-  const word = (((n >>> ((n >>> 28) + 4)) ^ n) * 277803737) >>> 0;
+  const word = (((n >>> ((n >>> 28) + 4)) ^ n) * 0x108ef2d9) >>> 0;
   return ((word >>> 22) ^ word) >>> 0;
 };

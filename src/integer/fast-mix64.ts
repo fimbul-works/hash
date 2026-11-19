@@ -1,3 +1,5 @@
+import { MASK_64 } from "../constants.js";
+
 /**
  * fastMix64 — High-speed symmetric 64-bit integer mixer.
  * Scrambles one or two bigints into one using 64-bit multiply-xorshift.
@@ -10,10 +12,11 @@
  * @returns {bigint} The computed 64-bit unsigned hash.
  */
 export const fastMix64 = (a: bigint, b: bigint = 0n): bigint => {
-  const MASK64 = 0xffffffffffffffffn;
-  let x = (a ^ b) & MASK64;
-  x = (((x >> 32n) ^ x) * 0xd6e8feb86659fd93n) & MASK64;
-  x = (((x >> 32n) ^ x) * 0xd6e8feb86659fd93n) & MASK64;
+  const C = 0xd6e8feb86659fd93n;
+
+  let x = (a ^ b) & MASK_64;
+  x = (((x >> 32n) ^ x) * C) & MASK_64;
+  x = (((x >> 32n) ^ x) * C) & MASK_64;
   return (x >> 32n) ^ x;
 };
 
@@ -24,10 +27,12 @@ export const fastMix64 = (a: bigint, b: bigint = 0n): bigint => {
  * @returns {bigint} The original unmixed 64-bit integer.
  */
 export const fastUnmix64 = (h: bigint): bigint => {
-  const MASK64 = 0xffffffffffffffffn;
-  let x = h & MASK64;
-  x = (((x >> 32n) ^ x) * 0xcfee444d8b59a89bn) & MASK64;
-  x = (((x >> 32n) ^ x) * 0xcfee444d8b59a89bn) & MASK64;
+  const C = 0xcfee444d8b59a89bn;
+  const MASK_64 = 0xffffffffffffffffn;
+
+  let x = h & MASK_64;
+  x = (((x >> 32n) ^ x) * C) & MASK_64;
+  x = (((x >> 32n) ^ x) * C) & MASK_64;
   return (x >> 32n) ^ x;
 };
 

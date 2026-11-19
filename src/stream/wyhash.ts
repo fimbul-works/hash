@@ -1,3 +1,4 @@
+import { MASK_64 } from "../constants.js";
 import { getBytes } from "../util/get-bytes.js";
 
 /**
@@ -28,7 +29,7 @@ export const wyHash = (data: unknown, seed: bigint = 0n): bigint => {
 
   const mum = (a: bigint, b: bigint): bigint => {
     const r = a * b;
-    return (r >> 64n) ^ (r & 0xffffffffffffffffn);
+    return (r >> 64n) ^ (r & MASK_64);
   };
 
   let a = 0n;

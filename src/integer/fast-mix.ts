@@ -7,9 +7,10 @@
  * @returns {number} The computed 32-bit unsigned hash.
  */
 export const fastMix = (a: number, b: number = 0): number => {
+  const C = 0x45d9f3b;
   let x = (a ^ b) >>> 0;
-  x = Math.imul(x ^ (x >>> 16), 0x45d9f3b) >>> 0;
-  x = Math.imul(x ^ (x >>> 16), 0x45d9f3b) >>> 0;
+  x = Math.imul(x ^ (x >>> 16), C) >>> 0;
+  x = Math.imul(x ^ (x >>> 16), C) >>> 0;
   return (x ^ (x >>> 16)) >>> 0;
 };
 
@@ -20,9 +21,10 @@ export const fastMix = (a: number, b: number = 0): number => {
  * @returns {number} The original unmixed 32-bit integer.
  */
 export const fastUnmix = (hash: number): number => {
+  const C = 0x119de1f3;
   let x = hash >>> 0;
-  x = Math.imul(x ^ (x >>> 16), 0x119de1f3) >>> 0;
-  x = Math.imul(x ^ (x >>> 16), 0x119de1f3) >>> 0;
+  x = Math.imul(x ^ (x >>> 16), C) >>> 0;
+  x = Math.imul(x ^ (x >>> 16), C) >>> 0;
   return (x ^ (x >>> 16)) >>> 0;
 };
 

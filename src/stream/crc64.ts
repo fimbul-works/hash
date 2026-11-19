@@ -1,3 +1,4 @@
+import { MASK_64 } from "../constants.js";
 import { getBytes } from "../util/get-bytes.js";
 
 let CRC64_TABLE: BigUint64Array;
@@ -13,7 +14,7 @@ const initCRC64 = () => {
     for (let j = 0; j < 8; j++) {
       crc = (crc & 0x8000000000000000n) !== 0n ? (crc << 1n) ^ POLY : crc << 1n;
     }
-    CRC64_TABLE[Number(i)] = crc & 0xffffffffffffffffn;
+    CRC64_TABLE[Number(i)] = crc & MASK_64;
   }
 };
 
@@ -39,7 +40,7 @@ export const crc64 = (data: unknown): bigint => {
   let crc = 0n;
   for (let i = 0; i < bytes.length; i++) {
     const tableIndex = Number(((crc >> 56n) ^ BigInt(bytes[i])) & 0xffn);
-    crc = CRC64_TABLE[tableIndex] ^ ((crc << 8n) & 0xffffffffffffffffn);
+    crc = CRC64_TABLE[tableIndex] ^ ((crc << 8n) & MASK_64);
   }
   return crc;
 };

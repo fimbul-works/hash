@@ -34,11 +34,11 @@ export const crc64Xz = (data: unknown): bigint => {
   if (!CRC64_XZ_TABLE) {
     initCRC64Xz();
   }
-  const MASK64 = 0xffffffffffffffffn;
+  const MASK_64 = 0xffffffffffffffffn;
   const bytes = getBytes(data);
-  let crc = MASK64;
+  let crc = MASK_64;
   for (let i = 0; i < bytes.length; i++) {
     crc = CRC64_XZ_TABLE[Number((crc ^ BigInt(bytes[i])) & 0xffn)] ^ (crc >> 8n);
   }
-  return crc ^ MASK64;
+  return crc ^ MASK_64;
 };
