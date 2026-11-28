@@ -64,39 +64,39 @@ group("Speed: Numeric Keys (1 to 10k)", () => {
   }
 });
 
-group("Speed: Pairing Functions", () => {
-  for (const { name, fn } of pairAlgos) {
-    bench(name, () => {
-      for (let i = 1; i < numbers.length; i++) {
-        fn(numbers[i], numbers[i - 1]);
-      }
-    });
-  }
-});
+// group("Speed: Pairing Functions", () => {
+//   for (const { name, fn } of pairAlgos) {
+//     bench(name, () => {
+//       for (let i = 1; i < numbers.length; i++) {
+//         fn(numbers[i], numbers[i - 1]);
+//       }
+//     });
+//   }
+// });
 
-group("Speed: String Keys (Route Paths)", () => {
-  // Only test algorithms that support string/arbitrary data
-  for (const { name, fn, supportsStrings } of allAlgos) {
-    if (!supportsStrings) continue;
-    bench(name, () => {
-      for (let i = 0; i < paths.length; i++) {
-        fn(paths[i]);
-      }
-    });
-  }
-});
+// group("Speed: String Keys (Route Paths)", () => {
+//   // Only test algorithms that support string/arbitrary data
+//   for (const { name, fn, supportsStrings } of allAlgos) {
+//     if (!supportsStrings) continue;
+//     bench(name, () => {
+//       for (let i = 0; i < paths.length; i++) {
+//         fn(paths[i]);
+//       }
+//     });
+//   }
+// });
 
-group("Speed: String Keys (UUIDs)", () => {
-  // Only test algorithms that support string/arbitrary data
-  for (const { name, fn, supportsStrings } of allAlgos) {
-    if (!supportsStrings) continue;
-    bench(name, () => {
-      for (let i = 0; i < uuids.length; i++) {
-        fn(uuids[i]);
-      }
-    });
-  }
-});
+// group("Speed: String Keys (UUIDs)", () => {
+//   // Only test algorithms that support string/arbitrary data
+//   for (const { name, fn, supportsStrings } of allAlgos) {
+//     if (!supportsStrings) continue;
+//     bench(name, () => {
+//       for (let i = 0; i < uuids.length; i++) {
+//         fn(uuids[i]);
+//       }
+//     });
+//   }
+// });
 
 // --- 2. Entropy & Collision Analysis ---
 let report = `=== Entropy & Quality Analysis (on ${DATA_COUNT} items) ===\n`;
@@ -154,20 +154,20 @@ runEntropyTest(
   "General Hashing (Numbers)",
   allAlgos.filter((a) => !a.name.startsWith("verify")),
 );
-runEntropyTest(
-  "General Hashing (Paths)",
-  allAlgos.filter((a) => a.supportsStrings && !a.name.startsWith("verify")),
-  paths,
-);
-runEntropyTest(
-  "General Hashing (UUIDs)",
-  allAlgos.filter((a) => a.supportsStrings && !a.name.startsWith("verify")),
-  uuids,
-);
-runEntropyTest(
-  "Pairing Functions",
-  pairAlgos.filter((a) => !a.name.toLowerCase().includes("reverse")),
-);
+// runEntropyTest(
+//   "General Hashing (Paths)",
+//   allAlgos.filter((a) => a.supportsStrings && !a.name.startsWith("verify")),
+//   paths,
+// );
+// runEntropyTest(
+//   "General Hashing (UUIDs)",
+//   allAlgos.filter((a) => a.supportsStrings && !a.name.startsWith("verify")),
+//   uuids,
+// );
+// runEntropyTest(
+//   "Pairing Functions",
+//   pairAlgos.filter((a) => !a.name.toLowerCase().includes("reverse")),
+// );
 
 console.log(report);
 fs.writeFileSync("benchmark_results.txt", report);

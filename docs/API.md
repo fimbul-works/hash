@@ -645,7 +645,7 @@ function fnv1a(
    c): number;
 ```
 
-Defined in: integer/fnv1a.ts:9
+Defined in: [integer/fnv1a.ts:9](https://github.com/fimbul-works/hash/blob/main/src/integer/fnv1a.ts#L9)
 
 FNV-1a inspired hash.
 
@@ -864,7 +864,7 @@ function jenkins(
    c): number;
 ```
 
-Defined in: integer/jenkins.ts:9
+Defined in: [integer/jenkins.ts:9](https://github.com/fimbul-works/hash/blob/main/src/integer/jenkins.ts#L9)
 
 Jenkins inspired hash.
 
@@ -1031,7 +1031,7 @@ function murmur3(
    c): number;
 ```
 
-Defined in: integer/murmur3.ts:11
+Defined in: [integer/murmur3.ts:11](https://github.com/fimbul-works/hash/blob/main/src/integer/murmur3.ts#L11)
 
 Murmur3-inspired hash.
 
@@ -1113,7 +1113,7 @@ function pcg3(
    c): number;
 ```
 
-Defined in: integer/pcg3.ts:11
+Defined in: [integer/pcg3.ts:11](https://github.com/fimbul-works/hash/blob/main/src/integer/pcg3.ts#L11)
 
 PCG-inspired hash.
 
@@ -1275,7 +1275,7 @@ function spatialHash(
    c): number;
 ```
 
-Defined in: integer/spatial-hash.ts:11
+Defined in: [integer/spatial-hash.ts:11](https://github.com/fimbul-works/hash/blob/main/src/integer/spatial-hash.ts#L11)
 
 Spatial hash inspired by Squirrel3.
 
@@ -1474,7 +1474,7 @@ function tileHash(
    c): number;
 ```
 
-Defined in: integer/tile-hash.ts:11
+Defined in: [integer/tile-hash.ts:11](https://github.com/fimbul-works/hash/blob/main/src/integer/tile-hash.ts#L11)
 
 Hashing function opimized for coordinate scrambling.
 
@@ -1611,7 +1611,7 @@ function wangHash3(
    c): number;
 ```
 
-Defined in: integer/wang-hash3.ts:9
+Defined in: [integer/wang-hash3.ts:9](https://github.com/fimbul-works/hash/blob/main/src/integer/wang-hash3.ts#L9)
 
 Wang hash inspired implementation.
 
@@ -1721,7 +1721,7 @@ function xxHash3(
    c): number;
 ```
 
-Defined in: integer/xx-hash3.ts:11
+Defined in: [integer/xx-hash3.ts:11](https://github.com/fimbul-works/hash/blob/main/src/integer/xx-hash3.ts#L11)
 
 xxHash inspired implementation.
 

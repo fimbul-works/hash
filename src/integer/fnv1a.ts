@@ -13,7 +13,7 @@ export function fnv1a(a: number, b: number, c: number): number {
   let hash = c ^ FNV1A_OFFSET_BASIS;
   hash ^= a & 0xffffffff;
   hash *= FNV_PRIME;
-  
+
   hash ^= b & 0xffffffff;
   hash *= FNV_PRIME;
   return hash >>> 0;

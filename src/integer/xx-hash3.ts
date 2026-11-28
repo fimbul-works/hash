@@ -9,8 +9,6 @@ import { XXH32_P1, XXH32_P2, XXH32_P3, XXH32_P4, XXH32_P5 } from "../constants.j
  * @returns {number} The computed 32-bit unsigned hash.
  */
 export function xxHash3(a: number, b: number, c: number): number {
-
-
   let hash = c + XXH32_P5;
 
   hash += a * XXH32_P1;
